@@ -11,17 +11,21 @@ import { Alert } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { basemapToStyle, pickDefaultBasemap, type Basemap } from "@/config/basemaps";
-import { createFeature, createLayer, deleteFeature, deleteLayer, renameLayer, updateFeatureAttributes, updateFeatureGeometry } from "@/features/map/actions";
+import { createFeature, createFeatureFromTrack, createLayer, deleteFeature, deleteLayer, renameLayer, updateFeatureAttributes, updateFeatureGeometry } from "@/features/map/actions";
 import { fetchFeatureDetail, fetchFeatures, fetchLayerExtent } from "@/features/map/client-api";
 import { clampBounds } from "@/features/map/coords";
 import { createDraw, finishDrawingViaKeyboard } from "@/features/map/draw-engine";
 import { drawnGeometrySchema, layerAccepts, toolForGeometryType, type DrawTool } from "@/features/map/geometry";
 import { compareLayers } from "@/features/map/layers";
-import { HIT_LAYERS, applyOverlayState, installOverlays, setOverlayData } from "@/features/map/overlays";
+import { HIT_LAYERS, applyOverlayState, installOverlays, setLiveData, setOverlayData } from "@/features/map/overlays";
 import { canCreateFeature, canDeleteLayer, canManageLayers } from "@/features/map/permissions";
 import type { Attrs, Mode } from "@/features/map/state";
 import type { Bounds, FeatureDetail, LayerRow, MapNotice, SearchHit } from "@/features/map/types";
 import type { ProjectRole } from "@/features/projects/roles";
+import type { GpsFix, TrackInput } from "@/features/gps/fixes";
+import { EMPTY_LIVE, liveCollection, type LiveState } from "@/features/gps/live";
+import { GpsPanel } from "@/features/gps/components/gps-panel";
+import type { CustomField, Properties } from "@/features/survey/types";
 import { CoordReadout } from "./coord-readout";
 import { DrawToolbar } from "./draw-toolbar";
 import { FeaturePanel } from "./feature-panel";
@@ -30,14 +34,14 @@ import { MapSearch } from "./map-search";
 
 type Props = {
   project: { id: string; name: string; defaultBasemap: string | null; role: ProjectRole };
-  userId: string; initialLayers: LayerRow[]; initialExtent: Bounds | null; basemaps: Basemap[]; basemapError?: string;
+  userId: string; initialLayers: LayerRow[]; initialFields: CustomField[]; initialExtent: Bounds | null; basemaps: Basemap[]; basemapError?: string;
 };
 
 const DEFAULT_CENTER: [number, number] = [118, -2.5]; // neutral overview; the project's own extent is used when it has data
 const noop = () => {};
 type Handlers = { refresh: () => void; onClick: (e: MapMouseEvent) => void; onFinish: (id: string, ctx: { action: string; mode: string }) => void; onDeselect: () => void };
 
-export default function MapWorkspace({ project, userId, initialLayers, initialExtent, basemaps, basemapError }: Props) {
+export default function MapWorkspace({ project, userId, initialLayers, initialFields, initialExtent, basemaps, basemapError }: Props) {
   const supabase = useMemo(() => createClient(), []);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -63,6 +67,8 @@ export default function MapWorkspace({ project, userId, initialLayers, initialEx
   const [undoable, setUndoable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sheet, setSheet] = useState<"layers" | "feature" | null>(null);
+  const [live, setLive] = useState<LiveState>(EMPTY_LIVE);   // GPS position and path while capturing
+  const [gpsActive, setGpsActive] = useState(false);
 
   const role = project.role;
   const canDraw = canCreateFeature(role);
@@ -154,6 +160,28 @@ export default function MapWorkspace({ project, userId, initialLayers, initialEx
     });
   }, [map, layers, visible, selectedId, mode, styleVersion]);
 
+  // Your GPS position, the path so far and an unsaved GPS shape (hand-drawn drafts live in Terra Draw instead).
+  useEffect(() => {
+    if (map) setLiveData(map, liveCollection(live, mode.kind === "draft" && mode.gps ? mode.geometry : null));
+  }, [map, live, mode, styleVersion]);
+
+  // While GPS is in use the map follows you once you near the edge of the screen. Dragging the map yourself stops that until the next session.
+  const following = useRef(true);
+  useEffect(() => { if (gpsActive) following.current = true; }, [gpsActive]);
+  useEffect(() => {
+    if (!map) return;
+    const stop = () => { following.current = false; };
+    map.on("dragstart", stop);
+    return () => { map.off("dragstart", stop); };
+  }, [map]);
+  useEffect(() => {
+    if (!map || !gpsActive || !following.current || !live.position) return;
+    const { lng, lat } = live.position;
+    const at = map.project([lng, lat]); const box = map.getContainer();
+    const mx = box.clientWidth * 0.2; const my = box.clientHeight * 0.2;
+    if (at.x < mx || at.x > box.clientWidth - mx || at.y < my || at.y > box.clientHeight - my) map.easeTo({ center: [lng, lat], duration: 400 });
+  }, [map, gpsActive, live.position]);
+
   useEffect(() => {
     if (!notice) return;
     const t = window.setTimeout(() => setNotice(null), 7000);
@@ -214,24 +242,48 @@ export default function MapWorkspace({ project, userId, initialLayers, initialEx
 
   const cancelEverything = () => {
     const draw = drawRef.current;
-    if ((mode.kind === "draft" || mode.kind === "edit") && draw) { try { draw.removeFeatures([mode.drawId]); } catch { /* gone */ } }
+    if ((mode.kind === "draft" || mode.kind === "edit") && draw && mode.drawId) { try { draw.removeFeatures([mode.drawId]); } catch { /* gone */ } }
     draw?.setMode("static");
     if (mode.kind === "edit") select(mode.featureId);
     setMode({ kind: "browse" });
   };
 
-  const saveDraft = async (layerId: string, a: Attrs) => {
+  const saveDraft = async (layerId: string, a: Attrs, properties: Properties) => {
     if (mode.kind !== "draft") return;
     setBusy(true);
-    const res = await createFeature({ layerId, geometry: mode.geometry, title: a.title, category: a.category, description: a.description, surveyDate: a.surveyDate || undefined });
+    const attrs = { title: a.title, category: a.category, description: a.description, surveyDate: a.surveyDate || undefined, properties };
+    const res = mode.gps?.kind === "track"
+      ? await createFeatureFromTrack({ layerId, mode: mode.gps.input.mode, track: mode.gps.input.track, geometry: mode.gps.input.geometry, startedAt: mode.gps.input.startedAt, endedAt: mode.gps.input.endedAt, accuracy: mode.gps.input.accuracy, ...attrs })
+      : await createFeature({ layerId, geometry: mode.geometry, ...attrs, gps: mode.gps?.kind === "point" ? { accuracyM: mode.gps.accuracyM, capturedAt: mode.gps.capturedAt } : undefined });
     setBusy(false);
     if (!res.ok) return setNotice({ kind: "error", text: res.error });
-    try { drawRef.current?.removeFeatures([mode.drawId]); } catch { /* gone */ }
+    if (mode.drawId) { try { drawRef.current?.removeFeatures([mode.drawId]); } catch { /* gone */ } }
     setMode({ kind: "browse" }); setActiveLayerId(layerId);
     setVisible((v) => ({ ...v, [layerId]: true }));
     await refresh();
     select(res.data.id);
-    setNotice({ kind: "success", text: "Feature saved." });
+    setNotice({ kind: "success", text: "Feature saved. You can add photos to it now." });
+  };
+
+  // ----------------------------------------------------------------- GPS capture
+  const flyToFix = (lng: number, lat: number) => { const m = mapRef.current; if (m) m.easeTo({ center: [lng, lat], zoom: Math.max(m.getZoom(), 17), duration: 600 }); };
+
+  const onGpsPoint = (fix: GpsFix, reachedTarget: boolean) => {
+    select(null);
+    setMode({
+      kind: "draft", tool: "point", drawId: "", geometry: { type: "Point", coordinates: [fix.lng, fix.lat] },
+      gps: { kind: "point", accuracyM: fix.accuracy, capturedAt: new Date(fix.t).toISOString() },
+    });
+    setSheet("feature"); flyToFix(fix.lng, fix.lat);
+    if (!reachedTarget) setNotice({ kind: "info", text: "Saved the best reading available; it didn't reach the accuracy target." });
+  };
+
+  const onGpsTrack = (input: TrackInput) => {
+    select(null);
+    setMode({ kind: "draft", tool: input.mode === "line" ? "linestring" : "polygon", drawId: "", geometry: input.geometry, gps: { kind: "track", input } });
+    setSheet("feature");
+    const b = bbox({ type: "Feature", properties: {}, geometry: input.geometry as never });
+    mapRef.current?.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 80, maxZoom: 19, duration: 600 });
   };
 
   const startEditGeometry = () => {
@@ -266,12 +318,15 @@ export default function MapWorkspace({ project, userId, initialLayers, initialEx
     setNotice({ kind: "success", text: "Shape saved." });
   };
 
-  const saveAttributes = async (a: Attrs) => {
+  const saveAttributes = async (a: Attrs, properties?: Properties) => {
     if (!detail) return;
     setBusy(true);
-    const res = await updateFeatureAttributes({ featureId: detail.id, title: a.title, category: a.category, description: a.description, surveyDate: a.surveyDate || undefined });
+    const res = await updateFeatureAttributes({ featureId: detail.id, title: a.title, category: a.category, description: a.description, surveyDate: a.surveyDate || undefined, properties, expectedUpdatedAt: detail.updatedAt });
     setBusy(false);
-    if (!res.ok) return setNotice({ kind: "error", text: res.error });
+    if (!res.ok) {
+      if (res.code === "edit_conflict") select(detail.id);   // show what is stored now; the form (and the stale copy it was built from) is dropped
+      return setNotice({ kind: "error", text: res.error });
+    }
     await refresh();
     select(detail.id);
     setNotice({ kind: "success", text: "Details saved." });
@@ -390,15 +445,20 @@ export default function MapWorkspace({ project, userId, initialLayers, initialEx
         <aside aria-label="Feature" className={cn(panel, "lg:left-auto lg:right-3 lg:w-80", sheet === "feature" ? "flex" : "hidden lg:flex")}>
           <FeaturePanel
             mode={mode} detail={detail} loading={detailLoading} userId={userId} role={role} layers={layers} activeLayerId={activeLayerId} busy={busy}
+            sb={supabase} projectId={project.id} fields={initialFields}
             onClose={() => select(null)} onZoom={zoomToFeature} onSaveAttributes={saveAttributes} onStartEditGeometry={startEditGeometry}
             onSaveGeometry={saveGeometry} onCancelEdit={cancelEverything} onDelete={removeFeature} onSaveDraft={saveDraft} onDiscardDraft={cancelEverything}
           />
         </aside>
       ) : null}
 
-      <div className="absolute bottom-[7.25rem] left-1/2 z-20 -translate-x-1/2 lg:bottom-6">
+      <div className="absolute bottom-[7.25rem] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2 lg:bottom-6">
+        {/* Only while browsing: while drawing, editing or filling a form the panel would sit on top of the map the user is working on. */}
+        {canDraw && mode.kind === "browse" ? (
+          <GpsPanel disabled={false} onLive={setLive} onPoint={onGpsPoint} onTrack={onGpsTrack} onNotice={setNotice} onActive={setGpsActive} />
+        ) : null}
         <DrawToolbar
-          mode={mode} canCreate={canDraw} canUndo={undoable}
+          mode={mode} canCreate={canDraw && !gpsActive} canUndo={undoable}
           onTool={startDraw} onBrowse={toBrowse} onFinish={() => { const m = mapRef.current; if (m) finishDrawingViaKeyboard(m); }}
           onUndo={() => { drawRef.current?.undo(); setUndoable(drawRef.current?.canUndo() ?? false); }} onCancel={() => { drawRef.current?.setMode("static"); setMode({ kind: "browse" }); }}
         />

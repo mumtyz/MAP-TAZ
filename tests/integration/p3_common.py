@@ -10,6 +10,13 @@ BASEMAPS = json.dumps([{"id": "tiles-test", "label": "Test tiles", "category": "
 ENV = {**os.environ, "NEXT_PUBLIC_SUPABASE_URL": MOCK, "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "test-publishable-key",
        "NEXT_PUBLIC_SITE_URL": BASE, "NEXT_PUBLIC_BASEMAPS": BASEMAPS}
 GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
+
+def launch_opts(args=()):
+    """Playwright launch options. With CHROMIUM_PATH set, use that Chromium binary (e.g. one extracted from @sparticuz/chromium)."""
+    o = dict(args=list(args))
+    if os.environ.get("CHROMIUM_PATH"):
+        o["executable_path"] = os.environ["CHROMIUM_PATH"]; o["args"] += ["--no-sandbox", "--use-gl=angle", "--disable-dev-shm-usage"]
+    return o
 results, tile_hits = [], []
 
 def check(name, cond, detail="", page=None):

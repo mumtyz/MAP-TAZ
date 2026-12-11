@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth/user";
 import { getSiteUrl } from "@/lib/site-url";
 import { isUuid } from "@/lib/uuid";
 import { formString, toFieldErrors } from "@/features/auth/form";
+import { listPhotoPaths, removePhotoObjects } from "@/features/photos/server";
 import type { FormState } from "@/features/auth/types";
 import { errorCode, friendlyError } from "./errors";
 import { getProject } from "./queries";
@@ -100,6 +101,9 @@ export async function deleteProject(_prev: FormState, formData: FormData): Promi
   }
 
   const supabase = await createClient();
+  // Photo files go first: Storage access follows project membership, which disappears with the project.
+  // The owner check and name confirmation above have already passed, so the delete below is expected to succeed.
+  await removePhotoObjects(supabase, await listPhotoPaths(supabase, { projectId }).catch(() => [] as string[]));
   const { data, error } = await supabase.from("projects").delete().eq("id", projectId).select("id");
   if (error || !data?.length) return FORBIDDEN;
 

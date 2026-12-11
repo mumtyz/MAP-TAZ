@@ -59,7 +59,7 @@ for url in ("http://127.0.0.1:3001/", BASE + "/"):
 
 try:
   with sync_playwright() as pw:
-    br = pw.chromium.launch()
+    br = pw.chromium.launch(**({"executable_path": os.environ["CHROMIUM_PATH"], "args": ["--no-sandbox", "--disable-dev-shm-usage"]} if os.environ.get("CHROMIUM_PATH") else {}))
     ctx = {k: br.new_context(viewport={"width": 1280, "height": 900}) for k in ("siti", "budi", "cici")}
     mob = br.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     P = {k: c.new_page() for k, c in ctx.items()}

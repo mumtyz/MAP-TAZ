@@ -1,6 +1,6 @@
 {
   "name": "qtag",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:api": "bash tests/integration/run_api.sh",
     "copy:maplibre": "node scripts/copy-maplibre-worker.mjs",
     "predev": "npm run copy:maplibre",
     "prebuild": "npm run copy:maplibre",

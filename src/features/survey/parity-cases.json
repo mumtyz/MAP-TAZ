@@ -1,0 +1,751 @@
+[
+ {
+  "type": "text",
+  "value": "Teak",
+  "valid": true
+ },
+ {
+  "type": "text",
+  "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "valid": true
+ },
+ {
+  "type": "text",
+  "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "valid": false
+ },
+ {
+  "type": "text",
+  "value": 42,
+  "valid": false
+ },
+ {
+  "type": "text",
+  "value": true,
+  "valid": false
+ },
+ {
+  "type": "text",
+  "value": [
+   "a"
+  ],
+  "valid": false
+ },
+ {
+  "type": "number",
+  "value": 12.5,
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": -3,
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": 0,
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": "12.5",
+  "valid": false
+ },
+ {
+  "type": "number",
+  "value": "tall",
+  "valid": false
+ },
+ {
+  "type": "number",
+  "value": true,
+  "valid": false
+ },
+ {
+  "type": "decimal",
+  "value": 12.5,
+  "valid": true
+ },
+ {
+  "type": "decimal",
+  "value": -3,
+  "valid": true
+ },
+ {
+  "type": "decimal",
+  "value": 0,
+  "valid": true
+ },
+ {
+  "type": "decimal",
+  "value": "12.5",
+  "valid": false
+ },
+ {
+  "type": "decimal",
+  "value": "tall",
+  "valid": false
+ },
+ {
+  "type": "decimal",
+  "value": true,
+  "valid": false
+ },
+ {
+  "type": "integer",
+  "value": 2,
+  "valid": true
+ },
+ {
+  "type": "integer",
+  "value": -7,
+  "valid": true
+ },
+ {
+  "type": "integer",
+  "value": 2.5,
+  "valid": false
+ },
+ {
+  "type": "integer",
+  "value": "2",
+  "valid": false
+ },
+ {
+  "type": "integer",
+  "value": 2.0,
+  "valid": true,
+  "note": "JSON 2.0 is the integer 2"
+ },
+ {
+  "type": "boolean",
+  "value": true,
+  "valid": true
+ },
+ {
+  "type": "boolean",
+  "value": false,
+  "valid": true
+ },
+ {
+  "type": "boolean",
+  "value": "true",
+  "valid": false
+ },
+ {
+  "type": "boolean",
+  "value": 1,
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": "2026-11-09",
+  "valid": true
+ },
+ {
+  "type": "date",
+  "value": "2024-02-29",
+  "valid": true
+ },
+ {
+  "type": "date",
+  "value": "2026-02-29",
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": "2026-02-30",
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": "2026-13-01",
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": "09/11/2026",
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": "2026-1-9",
+  "valid": false
+ },
+ {
+  "type": "date",
+  "value": 20261109,
+  "valid": false
+ },
+ {
+  "type": "datetime",
+  "value": "2026-11-09T08:30",
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": "2026-11-09T01:30:00.000Z",
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": "2026-11-09 08:30:00+07:00",
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": "2026-13-01T00:00",
+  "valid": false
+ },
+ {
+  "type": "datetime",
+  "value": "yesterday",
+  "valid": false
+ },
+ {
+  "type": "datetime",
+  "value": "2026-11-09",
+  "valid": false
+ },
+ {
+  "type": "datetime",
+  "value": 5,
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "https://example.com/t/1",
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": "http://example.com",
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": "HTTPS://EXAMPLE.COM",
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": "javascript:alert(1)",
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "ftp://example.com",
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "https://exa mple.com",
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "https://",
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "example.com",
+  "valid": false
+ },
+ {
+  "type": "url",
+  "value": "https://e.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "valid": false
+ },
+ {
+  "type": "select",
+  "value": "good",
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": "excellent",
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": "Good",
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "note": "case-sensitive"
+ },
+ {
+  "type": "select",
+  "value": [
+   "good"
+  ],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": 1,
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": [
+   "good",
+   "poor"
+  ],
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": [
+   "good",
+   "good"
+  ],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": [
+   "good",
+   "fire"
+  ],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": "good",
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": [
+   1
+  ],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "text",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "text",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "text",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "text",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "text",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "text",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "number",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "number",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "number",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "number",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "integer",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "integer",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "integer",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "integer",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "integer",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "integer",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "boolean",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "boolean",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "boolean",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "boolean",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "boolean",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "boolean",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "date",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "date",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "date",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "date",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "date",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "date",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "datetime",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "datetime",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "datetime",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "datetime",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "url",
+  "value": "",
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": "",
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "url",
+  "value": null,
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": null,
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "url",
+  "value": [],
+  "valid": true
+ },
+ {
+  "type": "url",
+  "value": [],
+  "valid": false,
+  "required": true
+ },
+ {
+  "type": "select",
+  "value": "",
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": "",
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "select",
+  "value": null,
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": null,
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "select",
+  "value": [],
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "select",
+  "value": [],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "multiselect",
+  "value": "",
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": "",
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "multiselect",
+  "value": null,
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": null,
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "multiselect",
+  "value": [],
+  "valid": true,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ]
+ },
+ {
+  "type": "multiselect",
+  "value": [],
+  "valid": false,
+  "options": [
+   "good",
+   "fair",
+   "poor"
+  ],
+  "required": true
+ },
+ {
+  "type": "text",
+  "value": "x",
+  "valid": true,
+  "required": true
+ },
+ {
+  "type": "boolean",
+  "value": false,
+  "valid": true,
+  "required": true,
+  "note": "false is a value"
+ },
+ {
+  "type": "integer",
+  "value": 0,
+  "valid": true,
+  "required": true,
+  "note": "0 is a value"
+ }
+]

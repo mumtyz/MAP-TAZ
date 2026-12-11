@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-export function ProjectTabs({ projectId, showSettings }: { projectId: string; showSettings: boolean }) {
+export function ProjectTabs({ projectId, showSettings, showFields = false }: { projectId: string; showSettings: boolean; showFields?: boolean }) {
   const pathname = usePathname();
   const base = `/projects/${projectId}`;
   const tabs = [
     { href: base, label: "Overview", exact: true },
     { href: `${base}/map`, label: "Map" },
+    ...(showFields ? [{ href: `${base}/fields`, label: "Fields" }] : []),
     { href: `${base}/members`, label: "Members" },
     ...(showSettings ? [{ href: `${base}/settings`, label: "Settings" }] : []),
   ];

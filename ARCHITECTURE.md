@@ -70,7 +70,7 @@ maps to messages. Redirect URLs only ever carry allow-listed codes, never raw da
 | Invitation delivery | One-time link shown to the inviter; no email yet. Only the hash is stored, so a lost link means revoke and re-invite. |
 | Account deletion | `projects.owner_id` is `ON DELETE RESTRICT`: an account that owns projects cannot be deleted until they are transferred or deleted. |
 | Profile visibility | Members can read co-members' profiles (name **and email**) so the roster is useful. |
-| Storage buckets | Deferred to Phase 4, when photos exist. |
+| Storage buckets | Done in Phase 4 (private `photos` bucket). |
 | Project "visibility" setting | Not built: every project is private to its members. Public/link sharing deserves its own security design. |
 
 ## Map workspace (Phase 3)
@@ -111,3 +111,35 @@ bottom bar (Layers / Details / Project) and bottom sheets. Controls and the attr
 | Basemaps | Configuration only (`NEXT_PUBLIC_BASEMAPS`); no provider bundled. |
 | Layer visibility | Client-side per viewer; `layers.visible` is reserved as a project default for Phase 5. |
 | Tablets | Use the phone layout until Phase 8. |
+
+## Survey, GPS and photos (Phase 4)
+
+- **Survey fields** are rows in `custom_fields` (per project, optionally one layer). Values live in `features.properties`, keyed by the
+  field key. `private.validate_properties` is the authority; `features/survey/fields.ts` mirrors it for the form, and
+  `tests/integration/parity_fields.py` plus `parity-cases.json` keep the two in step. Keys no field defines (imports) are kept.
+  Required fields are re-checked only when `properties` changes, so a legacy feature stays editable.
+- **GPS**: `features/gps` holds the pure logic (reading filter, simplification, payload building) and `GpsPanel`. A recording is sent
+  with one RPC call, `create_feature_from_track`: the raw path becomes a `gps_tracks` row, the simplified shape becomes the feature.
+  Length, duration and point count are computed in the database. The live distance is a sphere estimate (up to about 0.6 % longer).
+- **Photos** go browser -> Storage directly (server actions are capped at 1 MB), then a `photos` row is inserted. The object name is
+  `{project}/{feature}/{photo}[_thumb].{webp|jpg}`; the row trigger and the Storage policies both enforce that layout. The bucket is
+  private and photos are shown through signed links (1 hour). Re-encoding in a canvas drops all metadata, including camera GPS.
+- **Deleting** a feature, layer or project removes rows by cascade but Storage is a separate service, so the server actions collect
+  the file paths first and remove the files afterwards (for a project, before, because Storage access follows membership).
+  Failures are logged and leave unreachable private files; they are never shown as errors.
+
+## Decisions (Phase 4)
+
+| Topic | Decision |
+|---|---|
+| Field key and type | Fixed after creation: stored values depend on them. |
+| Number input | Text input with a numeric keyboard; avoids locale and step problems of `type=number`. |
+| Date and time | `datetime-local` is converted to an ISO instant before saving. |
+| Track size | 10,000 readings per recording, 1 MB request guard; simplification tolerance 1.5 m. |
+| Reading filter | Worse than 30 m, closer than 2 m to the last kept reading, faster than 70 m/s, or out of order: skipped (counted). |
+| HEIC | Refused with a message; browsers cannot decode it. |
+| Lost updates | Saving details sends the `updated_at` that was read; if it changed, the save is refused (`edit_conflict`) and the current version is shown. Shape edits do not do this yet. |
+| GPS panel | Shown only while browsing; while drawing, editing or filling a form it would cover the map being worked on. |
+| Following | The map follows a recording once you are within 20 % of an edge; dragging the map yourself stops it until the next session. |
+| WebP | Used where the browser can encode it; a canvas that silently returns PNG (Safari before 17) triggers the JPEG fallback. |
+| Photo size | Long side 2048 px, WebP (JPEG where WebP cannot be encoded), at most 2,000,000 bytes, 20 per feature. |

@@ -1,6 +1,6 @@
 # QTAG / QLINE
 
-Digital survey and GIS workspace (web + PWA). **Status: Phase 3 (map workspace) complete.**
+Digital survey and GIS workspace (web + PWA). **Status: Phase 4 (survey fields, GPS, photos) complete and browser-tested; real phones and real Supabase Storage still need the owner's check (see DEVELOPMENT_CHECKLIST).**
 GPS tracking, photos, custom fields, GIS import/export, attribute tables, AI and offline are later phases; see
 [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md).
 
@@ -106,4 +106,8 @@ Database tests and the integration harness: see [DEVELOPMENT.md](DEVELOPMENT.md)
 - Multi-part shapes (MultiPoint/MultiLineString/MultiPolygon) are shown and their details editable, but cannot be reshaped on the map yet.
 - Removing a vertex needs a right-click (not available on touch screens yet). Tablets use the phone layout until Phase 8.
 - Search finds features and coordinates, not street addresses or place names (that needs a geocoding provider).
+- Phase 4: tested in desktop Chromium against a Storage stand-in, not on real phones or against real Supabase Storage. GPS needs https
+  (or localhost) and a location permission; HEIC photos are refused; one recording holds at most 10,000 readings; the live distance is
+  a sphere estimate that can be about 0.6 % longer than the saved, database-measured value; the compare-and-set that protects edits
+  covers details and survey values, not shape edits.
 - No CSP yet (it will need `worker-src 'self' blob:` for the map); no application-level rate limiting beyond Supabase's.

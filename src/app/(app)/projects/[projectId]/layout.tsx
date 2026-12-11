@@ -33,7 +33,7 @@ export default async function ProjectLayout({ children, params }: { children: Re
         </div>
       </header>
       <div>
-        <ProjectTabs projectId={project.id} showSettings={atLeast(project.myRole, "admin")} />
+        <ProjectTabs projectId={project.id} showSettings={atLeast(project.myRole, "admin")} showFields={atLeast(project.myRole, "editor")} />
       </div>
       {children}
     </div>

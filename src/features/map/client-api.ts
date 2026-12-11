@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { FeatureCollection } from "geojson";
 import { isUuid } from "@/lib/uuid";
-import type { Bounds, FeatureDetail, SearchHit } from "./types";
+import type { Bounds, FeatureDetail, SearchHit, TrackSummary } from "./types";
 
 /** Browser-side reads. They run as the signed-in user, so Row Level Security decides what comes back. */
 
@@ -17,6 +17,16 @@ type Raw = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" ? v : null);
 const str = (v: unknown) => (typeof v === "string" ? v : null);
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+function parseTrack(v: unknown): TrackSummary | null {
+  if (!isObject(v) || (v.mode !== "line" && v.mode !== "polygon")) return null;
+  return {
+    mode: v.mode, distanceM: num(v.distance_m) ?? 0, durationS: num(v.duration_s) ?? 0, points: num(v.points) ?? 0,
+    startedAt: String(v.started_at ?? ""), endedAt: String(v.ended_at ?? ""), accuracy: isObject(v.accuracy) ? v.accuracy : {},
+  };
+}
+
 export async function fetchFeatureDetail(sb: SupabaseClient, id: string): Promise<FeatureDetail | null> {
   if (!isUuid(id)) return null;
   const { data, error } = await sb.rpc("get_feature", { p_feature_id: id });
@@ -28,6 +38,9 @@ export async function fetchFeatureDetail(sb: SupabaseClient, id: string): Promis
     surveyDate: String(r.survey_date ?? ""), geometryType: String(r.geometry_type), geometry: r.geometry as FeatureDetail["geometry"],
     createdBy: str(r.created_by), createdByName: str(r.created_by_name), createdAt: String(r.created_at), updatedAt: String(r.updated_at),
     lengthM: num(r.length_m), areaM2: num(r.area_m2), perimeterM: num(r.perimeter_m),
+    properties: isObject(r.properties) ? r.properties : {},
+    source: r.source === "gps" || r.source === "import" ? r.source : "manual", gpsAccuracyM: num(r.gps_accuracy_m),
+    capturedAt: str(r.captured_at), track: parseTrack(r.track),
   };
 }
 

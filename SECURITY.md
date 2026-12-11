@@ -57,3 +57,16 @@ Report vulnerabilities privately to the project owner; do not open public issues
 - **Quotas:** there is no cap on layers or features per project yet; add quotas before opening sign-ups widely.
 - **Activity log growth:** every created/deleted feature is logged; bulk import (Phase 6) will need to summarise instead.
 - **Provider keys in tile URLs are visible to browsers.** Use domain-restricted keys.
+
+## Phase 4 notes
+
+- Photos are in a **private** bucket; access is by signed links (1 hour) issued only for rows the caller can read. Object names are
+  validated by the database and by the Storage policies; a user cannot upload into another feature's folder or another project's.
+- Photos are re-encoded in the browser, which drops EXIF metadata including the camera's own GPS position. The feature's captured
+  position is the only location kept. This is client-side: a hostile client could upload an original JPEG with metadata, within the
+  2 MB and type limits. Strip server-side if that matters for your threat model.
+- GPS accuracy, capture time, track distance, duration and point count cannot be forged: clients have no grant on those columns, and
+  triggers recompute or pin them. `source = 'import'` is reserved for trusted server-side jobs.
+- Survey values are validated by the database; URL fields accept only `http(s)` and are rendered as links with `rel="noopener noreferrer"`.
+- Not covered: virus scanning of uploads, upload rate limits (Supabase's own limits apply), a per-project storage quota, deletion of
+  files orphaned when a cleanup call fails.

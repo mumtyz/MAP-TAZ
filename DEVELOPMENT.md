@@ -34,6 +34,27 @@ Shared helpers live in `supabase/tests/helpers.sql` (`\ir`). It was mutation-che
 the layer-type check, or the `created_by` column grant makes it fail). When a mutation survives, ask why: one initially did because
 SECURITY INVOKER functions are also stopped by table privileges, so the function grants are now asserted directly.
 
+`survey.test.sql` covers Phase 4: field permissions and shape, per-type value validation, required fields, GPS tracks and the
+atomic `create_feature_from_track`, provenance rules, photo metadata and limits, the Storage policies, user deletion and cascades.
+Mutation-checked with 45 mutants (44 killed; the survivor is equivalent, because `can_edit_feature` already requires contributor).
+`python3 tests/integration/parity_fields.py` runs `src/features/survey/parity-cases.json` through the database; `fields.test.ts` runs
+the same table through the TypeScript validator.
+
+## API integration tests (real server actions)
+
+`bash tests/integration/run_api.sh` resets the database, starts PostgREST (download v12.2.x from its GitHub releases to `/tmp/postgrest`)
+and runs `tests/integration/api-phase4.test.ts` with `vitest.integration.config.mts`. The real server actions run as chosen users
+against real RLS; only `createClient`, `requireUser` and Storage are replaced. 20 tests, mutation-checked against 12 app bugs, plus a
+project-deletion test (files removed first, owner only, exact name).
+
+## Browser suites
+
+`setup_sandbox.sh` prepares the paths; `get_browser.sh` extracts Chromium from the npm package `@sparticuz/chromium` (no browser CDN
+needed); build the app with the test environment (see tests/integration/README.md); then
+`CHROMIUM_PATH=/tmp/chromium python3 /tmp/e2e/run_phase4.py [fields] [survey] [gps] [photos] [phone]`. Phase 4 has 143 checks; run
+the sections separately to stay under a 5 minute limit. `run_phase2.py` and `run_phase3.py` are the regression suites (95 and 80).
+`storage_mock_selftest.py` checks the Storage stand-in itself (18 checks).
+
 ## Integration harness
 
 `tests/integration/` drives the real app against real PostgREST + PostgreSQL in Chromium with **real WebGL** (about 95 checks for Phase 2 and

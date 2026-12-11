@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.4.0 - Phase 4 - Survey fields, GPS capture and photos
+
+Verified in Chromium against real PostgreSQL + PostgREST and a Storage stand-in that enforces the real policies. Not verified: real
+Supabase Storage and real phones (see the checklist).
+
+- Migration `20261109000001`: `custom_fields`, `gps_tracks`, `photos`; `features` gains `source`, `gps_accuracy_m`, `captured_at`,
+  `track_id`; `private.validate_properties` checks survey values on every write; RPC `create_feature_from_track` (track and feature
+  in one transaction, distance and duration measured by the database); `get_feature` reports provenance and the track; private
+  `photos` bucket with project-role policies. Also fixes deleting a user who created layers (`layers.created_by` could not be nulled).
+- Survey fields: `/projects/[id]/fields` (editors define, admins delete), field inputs in the new-feature and edit forms, values shown
+  on the feature. The form validates with the same rules as the database (118-case table checked against both).
+- Editing details no longer overwrites newer data: the save is refused (`edit_conflict`) when the feature changed since it was opened,
+  and the current version is shown.
+- GPS: capture a point (waits for a good reading, or takes the best available), record a line or an area while moving; reading
+  filter, simplification, live path, the map follows you, screen wake lock. Saved features keep their accuracy, time and track summary.
+  The GPS panel hides while drawing, editing or filling a form.
+- Photos: take or choose photos; each is rotated, shrunk under 2 MB, converted to WebP (JPEG where WebP cannot be encoded); metadata,
+  including the camera's GPS, is dropped; a thumbnail is made. Private bucket, signed links, gallery with viewer, delete by role.
+  Deleting a feature, layer or project removes its files.
+- Error messages for every new database error code (a test keeps the list in sync with the migration), plus `edit_conflict` and `field_key_taken`.
+- Tests: 65 -> 260 unit tests; `survey.test.sql` (199 assertions, 44 of 45 mutants killed, 1 equivalent); `parity_fields.py`; 20 API
+  integration tests running the real server actions against PostgREST; 143 browser checks (fields, survey forms, GPS, photos, phone);
+  a Storage stand-in with its own 18-check self-test. Phase 2 (95) and Phase 3 (80) browser suites pass on the final code.
+- Found by testing, all fixed: GPS point capture never completing in a browser (`Illegal invocation`); silent loss of keys saved by someone
+  else; the GPS panel covering the drawing area; duplicate photo controls for screen readers; missing space before the accuracy; a stale GPS
+  warning; no map follow. Also measured: sphere vs spheroid distance (up to about 0.6 %) and a Douglas-Peucker worst case that makes the
+  recording cap double as a performance cap.
+
 ## 0.3.0 - Phase 3 - Map workspace
 
 - Migration `20261108000001`: `layers` and `features` (PostGIS EPSG:4326, GiST index), geometry-validation triggers, role-based RLS

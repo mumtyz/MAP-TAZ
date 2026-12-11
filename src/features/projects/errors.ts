@@ -31,6 +31,19 @@ const MESSAGES: Record<string, string> = {
   confirm_required: "Tick the box to confirm.",
   invalid_request: "That request was incomplete. Try again.",
   owner_invariant: "That change would leave the project without a valid owner.",
+  // Phase 4: survey fields, GPS tracks, photos
+  missing_required: "A required survey field is empty.",
+  invalid_property: "One of the survey fields has a value that isn't allowed.",
+  field_limit: "A project can have at most 60 survey fields.",
+  invalid_options: "Choices must be unique, non-empty and at most 100 characters each.",
+  invalid_track: "That GPS track can't be attached to this feature.",
+  invalid_time: "The recording times aren't valid (it must end after it starts, not in the future, and last at most 7 days).",
+  invalid_path: "That photo's storage path isn't valid.",
+  photo_limit: "A feature can have at most 20 photos.",
+  feature_not_found: "That feature no longer exists, or you don't have access to it.",
+  forbidden_source: "That kind of feature source isn't allowed here.",
+  edit_conflict: "Someone else changed this feature after you opened it. Their version is showing now. Please make your change again.",
+  field_key_taken: "A field with that key already exists in this project. Choose a different key.",
 };
 
 export const GENERIC_ERROR = "Something went wrong. Try again in a moment.";

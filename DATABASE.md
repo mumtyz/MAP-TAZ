@@ -78,3 +78,23 @@ length/area/perimeter and the creator's name), `features_extent`, `search_featur
 
 **Side effects:** layer and feature creation/deletion and layer renames are written to `activity_logs`; deleting a layer logs once rather than once per
 feature; editing data bumps `projects.updated_at` (rate-limited to once per 30 s). Cascade deletes never fail on the log.
+
+## Survey, GPS and photos (Phase 4)
+
+Migration `20261109000001_survey_fields_gps_photos.sql`.
+
+| Table | Purpose | Who writes |
+|---|---|---|
+| `custom_fields` | Survey field definitions (`field_key`, `field_type`, `options`, `required`, optional `layer_id`). At most 60 per project. | insert/update: editor+; delete: admin+. Key, type, project and layer are immutable. |
+| `gps_tracks` | Raw recorded path plus measured `distance_meters`, `duration_seconds`, `point_count`. Never writable by the client for those columns. | insert: contributor+ (for themselves); delete: editor+. |
+| `photos` | Photo metadata. Paths must be `{project}/{feature}/{id}[_thumb].{webp|jpg}`; 20 per feature; at most 2,000,000 bytes, 8,000 px. | insert: contributor+ on features they may edit; delete: editor+ or the uploader. |
+
+`features` gains `source` (`manual`/`gps`/`import`; clients cannot set `import`), `gps_accuracy_m`, `captured_at` (kept only when
+`source = 'gps'`) and `track_id` (must be the caller's own track in the same project). These are not updatable by clients.
+
+Functions: `private.validate_properties`, `private.can_edit_feature`, `private.try_uuid`, `public.create_feature_from_track` (and an
+extended `get_feature`). Storage: private bucket `photos` (2 MB, `image/webp` and `image/jpeg`) with select (viewer+), insert
+(contributor+ on an editable feature, exact two-folder layout, folder and feature must belong together) and delete (uploader or
+editor+) policies on `storage.objects`.
+
+Deleting rows here does not delete Storage files; the app removes them (see ARCHITECTURE).

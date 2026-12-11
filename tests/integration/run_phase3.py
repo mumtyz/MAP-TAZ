@@ -27,7 +27,7 @@ def fv(page, sel): return page.locator(sel).inner_text()
 st = Stack(); st.start()
 try:
   with sync_playwright() as pw:
-    br = pw.chromium.launch(args=GL_ARGS)
+    br = pw.chromium.launch(**launch_opts(GL_ARGS))
     desk = {k: br.new_context(viewport={"width": 1280, "height": 900}) for k in ("siti", "budi", "cici", "dewi")}
     P = {k: c.new_page() for k, c in desk.items()}
     errs = {k: [] for k in P}
