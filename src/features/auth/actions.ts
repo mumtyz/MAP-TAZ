@@ -63,6 +63,7 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
 
   const supabase = await createClient();
   const siteUrl = await getSiteUrl();
+    console.log("[oauth] redirectTo =", `${siteUrl}/auth/callback?next=${encodeURIComponent(next)}`);
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
